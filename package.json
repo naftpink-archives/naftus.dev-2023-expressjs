@@ -1,16 +1,15 @@
 {
   "name": "naftus.dev",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "simple personal website",
+  "main": "app.ts",
   "scripts": {
     "build": "npx tsc",
-    "start": "ts-node app.ts",
-    "dev": "concurrently \"npx tsc --watch\" \"nodemon -q ./dist/app.js\""
+    "start": "ts-node app.ts"
   },
   "keywords": [],
   "author": "naftus",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "typescript": "^5.2.2",
     "axios": "^1.5.0",
