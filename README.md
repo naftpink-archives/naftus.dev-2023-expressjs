@@ -1,13 +1,13 @@
 # naftus.dev
 
-Simple personal website
+> **Archived project** — Simple personal website built with Express, EJS, and TypeScript (September 2023).
 
 ## Installation
 
-Just install node.js, then install dependencies:
+Install Node.js, then install dependencies:
 
 ```bash
-npm install i
+npm install
 ```
 
 Enter data into .env file (look at .env.example)

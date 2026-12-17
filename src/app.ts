@@ -10,7 +10,7 @@ app.use('/public', express.static('public'));
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
-const port: Number = Number(process.env.PORT);
+const port: number = Number(process.env.PORT) || 1337;
 
 const contact_details = {username: `${process.env.GENERAL_USERNAME}`, discord: {'id': `${process.env.OWNER_ID}`}};
 
@@ -31,10 +31,10 @@ function tba(res: Response){
     return;
 }
 
-app.listen(port, () => {
-    console.log(`[SERVER]: Running at http://127.0.0.1:${port}`);
-});
-
 app.use(function(req: Request, res: Response, next: NextFunction) {
     res.redirect('/');
+});
+
+app.listen(port, () => {
+    console.log(`[SERVER]: Running at http://127.0.0.1:${port}`);
 });

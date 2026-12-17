@@ -2,21 +2,19 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const token: String = String(process.env.DISCORD_BOT_TOKEN);
-const owner_id: String = String(process.env.OWNER_ID);
+const token: string = String(process.env.DISCORD_BOT_TOKEN);
+const owner_id: string = String(process.env.OWNER_ID);
 
 const getDsc = async () => {
-    fetchUserDAO(owner_id).then((user) => {
-        console.log(user)
-        return JSON.stringify({
-            'avatar': getImageUrl(user.id, user.avatar, 'avatars'),
-            'banner': getImageUrl(user.id, user.banner, 'banners'),
-            'name': user.username
-        });
+    const user = await fetchUserDAO(owner_id);
+    return JSON.stringify({
+        'avatar': getImageUrl(user.id, user.avatar, 'avatars'),
+        'banner': getImageUrl(user.id, user.banner, 'banners'),
+        'name': user.username
     });
 }
 
-const fetchUserDAO = async (userId: String) => {
+const fetchUserDAO = async (userId: string) => {
     try {
         const response = await fetch(`https://discord.com/api/v10/users/${userId}`, {
             headers: { Authorization: `Bot ${token}` },
@@ -28,7 +26,7 @@ const fetchUserDAO = async (userId: String) => {
 }
 
 
-const getImageUrl = (userId: String, image: String, type: String): string | null => {
+const getImageUrl = (userId: string, image: string, type: string): string | null => {
     if (!image) {
         return null;
     }
